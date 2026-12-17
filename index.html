@@ -283,6 +283,7 @@
   /* phone: one section per tab, nothing wider than the screen */
   html,body{overflow-x:hidden;overflow-x:clip}
   .tabs,.hey,.quick,.seg{display:none}
+  .tabs:empty{display:none!important} /* the app's sign-in screen */
   :focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
   @media (max-width:700px){
     input,select,textarea{font-size:16px!important} /* iPhones zoom in on smaller text boxes */
@@ -582,10 +583,15 @@ window.startBlu = function(BOOT){
     return new Date(Date.UTC(y, m-1, d, hh, mm));
   }
   function localTime(dt){ return dt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+  /** Days from today to a deadline. 23:59 GMT is already the next day in Cairo, so the printed (GMT) date wins when it is earlier. */
+  function daysTo(dt){
+    const printed = new Date(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+    return Math.round((Math.min(startOfDay(dt), printed) - startOfDay(now)) / 864e5);
+  }
   function rel(dt){
-    const ms = dt - now, h = ms/36e5, days = Math.floor((startOfDay(dt) - startOfDay(now)) / 864e5);
+    const ms = dt - now, days = daysTo(dt);
     if (ms < 0) return {txt: days === 0 ? 'earlier today' : (-days === 1 ? 'yesterday' : (-days) + ' days ago'), col:'#8a94ad'};
-    if (h < 24 && days === 0) return {txt:'today', col:'var(--coral)'};
+    if (days <= 0) return {txt:'today', col:'var(--coral)'};
     if (days === 1) return {txt:'tomorrow', col:'var(--coral)'};
     if (days <= 7) return {txt:'in ' + days + ' days', col:'var(--orange)'};
     if (days <= 31) return {txt:'in ' + days + ' days', col:'var(--blue)'};
@@ -601,8 +607,7 @@ window.startBlu = function(BOOT){
   const upcoming = dated.filter(i => i.due >= now || /asap/i.test(i.label));
   const passed = dated.filter(i => i.due < now && !/asap/i.test(i.label) && (now - i.due) < passDays*864e5).reverse();
   const deadlinesOnly = upcoming.filter(i => i.type !== 'Event');
-  const weekEnd = new Date(startOfDay(now).getTime() + 8*864e5);
-  const thisWeek = upcoming.filter(i => i.due < weekEnd);
+  const thisWeek = upcoming.filter(i => daysTo(i.due) <= 7);
 
   /* ---------- hero ---------- */
   const firstDeadline = deadlinesOnly.find(i => i.due >= now) || deadlinesOnly[0];
@@ -653,10 +658,9 @@ window.startBlu = function(BOOT){
   const doy = Math.floor((startOfDay(now) - new Date(now.getFullYear(), 0, 0)) / 864e5);
   $('#bubble').insertAdjacentHTML('beforeend', '<div class="tip"><b>Owl tip:</b> ' + esc(TIPS[doy % TIPS.length]) + '</div>');
   if (LOOK) $('.hello').insertAdjacentHTML('beforeend', '<div class="look-tag">' + esc(LOOK.kind === 'image' || LOOK.kind === 'lanyard' ? 'Blu is ready for ' + LOOK.name + '!' : LOOK.name) + '</div>');
-  const monthEnd = new Date(startOfDay(now).getTime() + 31*864e5);
   $('#stats').innerHTML =
     '<div class="stat"><b>' + thisWeek.length + '</b>this week</div>' +
-    '<div class="stat"><b>' + upcoming.filter(i => i.due < monthEnd).length + '</b>next 30 days</div>' +
+    '<div class="stat"><b>' + upcoming.filter(i => daysTo(i.due) <= 30).length + '</b>next 30 days</div>' +
     '<div class="stat"><b>' + upcoming.length + '</b>on my radar</div>';
   $('#updated').textContent = BOOT.lastUpdated ? 'Last checked ' + BOOT.lastUpdated : '';
 
@@ -754,8 +758,7 @@ window.startBlu = function(BOOT){
     return '<div class="group"><h3><i class="dot" style="background:' + color + '"></i>' + title + ' <span class="n">' + l.length + '</span></h3><div class="cards">' + l.map(card).join('') + '</div></div>';
   }
   function renderBoard(){
-    const today = startOfDay(now).getTime();
-    const inDays = i => Math.floor((startOfDay(i.due) - today)/864e5);
+    const inDays = i => daysTo(i.due);
     let html = group('Today and ASAP', upcoming.filter(i => /asap/i.test(i.label) || inDays(i) <= 0), 'var(--coral)') +
       group('This week', upcoming.filter(i => !/asap/i.test(i.label) && inDays(i) >= 1 && inDays(i) <= 7), 'var(--orange)') +
       group('Later this month', upcoming.filter(i => !/asap/i.test(i.label) && inDays(i) > 7 && inDays(i) <= 31), 'var(--blue)') +
