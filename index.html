@@ -1240,7 +1240,8 @@ window.startBlu = function(BOOT){
 
   function sheet(){
     const on = canPush() && Notification.permission === 'granted', off = boot.app.off;
-    const kinds = [['shout','Someone gives me a shout-out'],['due','A deadline is tomorrow'],['report','My monthly report is due'],['fresh','A new deadline is added']];
+    const kinds = [['due','Deadlines today and tomorrow'],['meet','A meeting starts soon'],['report','My monthly report is due'],['todo','My own tasks for today'],['week','My week, every Monday'],['fresh','A new deadline is added'],['shout','Someone gives me a shout-out'],['react','Someone reacts to my note'],['nudge','Remind me to thank someone']]
+      .concat(boot.isDirector ? [['boss','For the Director: missing reports and deadlines to check']] : []);
     const d = document.createElement('div'); d.id = 'appSheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'App settings');
     d.innerHTML = '<div class="gcard"><h2>Notifications</h2>' +
       (on ? kinds.map(k => '<label class="arow">' + k[1] + '<input type="checkbox" data-kind="' + k[0] + '"' + (off.indexOf(k[0]) < 0 ? ' checked' : '') + '></label>').join('') +
