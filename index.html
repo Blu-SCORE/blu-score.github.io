@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blu · SCORE IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1f55; --navy-2:#1b2f78; --blue:#2563eb; --blue-2:#3b82f6; --sky:#eaf2ff; --sky-2:#f5f9ff;
+    --ink:#14213d; --muted:#5b6b8c; --line:#dbe5f7; --card:#ffffff;
+    --sun:#ffc23d; --coral:#ff5d5d; --orange:#ff9f43; --green:#16a36a; --violet:#7c5cff;
+    --radius:18px; --shadow:0 10px 30px rgba(17,40,110,.10); --shadow-sm:0 4px 14px rgba(17,40,110,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 500px at 85% -10%,#dbe8ff 0%,rgba(219,232,255,0) 60%),
+               radial-gradient(900px 420px at -10% 10%,#e9e3ff 0%,rgba(233,227,255,0) 55%),#f6f9ff;
+    min-height:100vh;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:'Baloo 2','Nunito',sans-serif;margin:0;line-height:1.1}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:6px 2px 14px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:22px;color:var(--navy)}
+  .brand small{font-family:'Nunito',system-ui,sans-serif;font-weight:700;font-size:13px;color:var(--muted);margin-left:4px}
+  .top-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--navy-2);
+    background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .pill:hover{text-decoration:none;border-color:#b9cdf3}
+  .pill.tut{background:linear-gradient(135deg,#ff8fb1,#ff6f91);color:#fff;border-color:transparent}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:stretch}
+  .hello{position:relative;background:linear-gradient(135deg,var(--navy) 0%,#1d3c9c 55%,#2b63e6 100%);color:#fff;
+    border-radius:26px;padding:26px 26px 26px 210px;min-height:230px;box-shadow:var(--shadow);overflow:hidden}
+  .hello:before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+  .stars{position:absolute;inset:0;pointer-events:none;opacity:.55}
+  .owl-slot{position:absolute;left:18px;bottom:-6px;width:190px;height:220px;cursor:pointer}
+  .bubble{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;font-size:16.5px;line-height:1.45;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:640px}
+  .bubble:before{content:"";position:absolute;left:-12px;top:28px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+  .bubble b{color:var(--navy-2)}
+  .bubble .hi{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:22px;color:var(--navy);display:block;margin-bottom:4px}
+  .stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 14px;font-weight:700;font-size:14px}
+  .stat b{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:22px;margin-right:6px}
+  .updated{position:absolute;right:20px;bottom:14px;font-size:12.5px;opacity:.85}
+
+  .ask{background:#fff;border-radius:26px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+  .ask-head{display:flex;gap:12px;align-items:center}
+  .ask-head .mini{width:56px;height:56px;flex:0 0 auto}
+  .ask h2{font-size:26px;color:var(--navy)}
+  .ask p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .q{border:1px solid var(--line);background:var(--sky-2);color:var(--navy-2);font:700 13.5px 'Nunito',system-ui,sans-serif;padding:8px 12px;border-radius:12px;cursor:pointer;text-align:left}
+  .q:hover{background:var(--sky);border-color:#bcd0f5}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:800 16px 'Nunito',system-ui,sans-serif;border-radius:14px;padding:13px 18px}
+  .btn-primary{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.35)}
+  .btn-primary:hover{filter:brightness(1.05);text-decoration:none}
+  .ask .btn{width:100%;font-size:17px}
+  .ask .tiny{font-size:12.5px;color:var(--muted)}
+
+  /* next up */
+  .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 2px 12px}
+  .section-title h2{font-size:26px;color:var(--navy)}
+  .section-title .says{font-size:14.5px;color:var(--muted);font-weight:700}
+  .next{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:18px 22px;
+    border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .next:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--accent,var(--coral))}
+  .next .label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,var(--coral))}
+  .next h3{font-size:24px;color:var(--navy);margin:2px 0 6px}
+  .next p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+  .count{display:flex;gap:8px}
+  .count div{background:var(--sky-2);border:1px solid var(--line);border-radius:14px;min-width:66px;text-align:center;padding:8px 6px}
+  .count b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:28px;color:var(--navy);line-height:1}
+  .count span{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+  /* toolbar */
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 14px}
+  .filter{border:1px solid var(--line);background:#fff;color:var(--navy-2);font:800 13.5px 'Nunito',system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .filter.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  select.filter{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--navy-2) 50%),linear-gradient(135deg,var(--navy-2) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+
+  /* groups and cards */
+  .group{margin:18px 0 6px}
+  .group h3{font-size:18px;color:var(--navy-2);display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+  .group h3 .n{font:800 12px 'Nunito',system-ui,sans-serif;background:var(--sky);color:var(--navy-2);padding:2px 8px;border-radius:999px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:64px 1fr;gap:14px;
+    box-shadow:var(--shadow-sm);transition:transform .15s ease, box-shadow .15s ease;position:relative}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .date{border-radius:14px;text-align:center;padding:8px 4px;background:var(--sky);color:var(--navy);height:max-content}
+  .date .d{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:1}
+  .date .m{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .date .w{font-size:11px;font-weight:700;color:var(--muted)}
+  .date.lbl{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;min-height:64px;line-height:1.15}
+  .card h4{margin:0 0 4px;font-size:16.5px;line-height:1.3;color:var(--ink)}
+  .card .what{margin:0;color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card.open .what{-webkit-line-clamp:unset}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .tag{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--sky-2);color:var(--navy-2);border:1px solid var(--line)}
+  .tag.due{color:#fff;border:0}
+  .tag.auto{background:#fff6e5;color:#9a5b00;border-color:#ffe1a6}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .act{font-size:13px;font-weight:800;padding:7px 11px;border-radius:10px;background:var(--sky-2);border:1px solid var(--line);color:var(--navy-2)}
+  .act.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .act:hover{text-decoration:none;filter:brightness(1.03)}
+  .more{background:none;border:0;color:var(--blue);font:800 12.5px 'Nunito',system-ui,sans-serif;cursor:pointer;padding:0;margin-top:6px}
+  .passed .card{opacity:.62}
+  .passed .card:hover{opacity:1}
+  details.passed summary{cursor:pointer;list-style:none;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:18px;color:var(--muted);margin:14px 2px 10px}
+  details.passed summary::-webkit-details-marker{display:none}
+  .empty{background:#fff;border:1px dashed #c9d7f2;border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);font-weight:700}
+
+
+  /* to-do */
+  .whoami{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#fff;background:var(--navy);padding:7px 12px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .whoami span{font-weight:700;opacity:.8}
+  .todo{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 20px;box-shadow:var(--shadow)}
+  .todo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .todo-head .viewing{font-weight:800;color:var(--navy-2);font-size:14px}
+  .viewonly{background:#fff6e5;border:1px solid #ffe1a6;color:#7a4a00;font-weight:800;font-size:13px;border-radius:12px;padding:8px 12px;margin-bottom:12px}
+  .todo-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .todo-col h3{font-size:18px;color:var(--navy-2);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .todo-col h3 .n{font:800 12px 'Nunito',system-ui,sans-serif;background:var(--sky);color:var(--navy-2);padding:2px 8px;border-radius:999px}
+  .ti{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+  .ti:hover{border-color:#bcd0f5}
+  .ti input[type=checkbox]{width:20px;height:20px;margin:1px 0 0;accent-color:var(--green);cursor:pointer}
+  .ti input[type=checkbox]:disabled{cursor:default}
+  .ti .tt{font-weight:800;font-size:14.5px;line-height:1.35;word-break:break-word}
+  .ti .ts{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:700}
+  .ti .ts a{font-weight:800}
+  .ti.done .tt{text-decoration:line-through;color:#98a3bb}
+  .ti.done{background:#f8fafc}
+  .ti.late:not(.done){border-color:#ffc9c9;background:#fff7f7}
+  .ti.late:not(.done) .ts{color:var(--coral)}
+  .chip{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;color:#fff;white-space:nowrap;height:max-content}
+  .ti .x{background:none;border:0;color:#9aa6bf;font-size:18px;cursor:pointer;line-height:1;padding:0 2px}
+  .ti .x:hover{color:var(--coral)}
+  .ti .cal{font-size:12px;font-weight:800;white-space:nowrap;padding:3px 8px;border-radius:999px;background:var(--sky-2);border:1px solid var(--line);color:var(--navy-2);height:max-content}
+  .ti .cal:hover{background:var(--sky);text-decoration:none;border-color:#bcd0f5}
+  .addrow{display:grid;grid-template-columns:1fr 150px auto;gap:8px;margin-bottom:12px}
+  .addrow input{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:700 14.5px 'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--sky-2);min-width:0}
+  .addrow input:focus{outline:0;border-color:var(--blue-2);background:#fff}
+  .addrow button{border:0;border-radius:12px;padding:0 16px;font:800 14.5px 'Nunito',system-ui,sans-serif;background:var(--blue);color:#fff;cursor:pointer}
+  details.donebox summary{cursor:pointer;font-weight:800;color:var(--muted);font-size:13.5px;margin:6px 2px 8px;list-style:none}
+  details.donebox summary::-webkit-details-marker{display:none}
+  .team{width:100%;border-collapse:collapse;font-size:14px}
+  .team th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+  .team td{padding:9px 8px;border-bottom:1px solid var(--line);font-weight:700}
+  .team tr:hover td{background:var(--sky-2);cursor:pointer}
+  .team .bad{color:var(--coral)}
+  @media (max-width:900px){ .todo-cols{grid-template-columns:1fr} .addrow{grid-template-columns:1fr 1fr} .addrow button{grid-column:1/-1;padding:10px} }
+
+
+  /* chatty Blu */
+  .owl-say{position:absolute;z-index:5;left:16px;bottom:196px;max-width:250px;background:#fff;color:var(--ink);font-weight:800;font-size:13.5px;line-height:1.35;
+    padding:9px 13px;border-radius:16px 16px 16px 4px;border:2px solid #cfe0ff;box-shadow:0 8px 22px rgba(5,15,60,.28);opacity:0;transform:translateY(6px) scale(.96);transition:.25s;pointer-events:none}
+  .owl-say.show{opacity:1;transform:none}
+  .tip{margin-top:10px;font-size:13.5px;font-weight:700;color:#2a3f7a;background:#eef4ff;border-radius:12px;padding:7px 10px}
+  .look-tag{position:absolute;left:24px;top:12px;font-size:11.5px;font-weight:800;color:#cfe0ff;opacity:.85}
+  @media (max-width:900px){ .owl-say{left:50%;top:150px;transform:translateX(-50%)} .owl-say.show{transform:translateX(-50%)} }
+
+  /* report row */
+  .ti.report{border:2px dashed #b8cbf3;background:linear-gradient(135deg,#f5f9ff,#eef4ff)}
+  .ti.report.ok{border-style:solid;border-color:#b6e6cf;background:#f3fcf7}
+  .rchip{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+  .rchip.written,.rchip.sub{background:#dff6ea;color:#0f7a4c}.rchip.started{background:#fff1d6;color:#8a5a00}.rchip.empty,.rchip.missing{background:#ffe3e3;color:#b42318}
+
+  /* shout-outs wall */
+  .wall-box{background:linear-gradient(180deg,#fffaf0,#fff6fb);border:1px solid #f4e3d3;border-radius:26px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .wall-box:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#f3dcc6 1.2px,transparent 1.3px);background-size:22px 22px;opacity:.6;pointer-events:none}
+  .compose{position:relative;display:grid;grid-template-columns:1fr auto;gap:14px;background:#fff;border:2px dashed #f1cfa9;border-radius:20px;padding:14px;margin-bottom:18px}
+  .compose textarea{width:100%;min-height:74px;resize:vertical;border:0;outline:0;font:400 21px 'Patrick Hand','Comic Sans MS','Chalkboard SE','Nunito',system-ui,sans-serif;color:#3b2f2a;background:transparent;line-height:1.25}
+  .compose .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .swatch{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #e8d9c8;cursor:pointer;transition:.15s}
+  .swatch.on{box-shadow:0 0 0 3px var(--navy-2);transform:scale(1.12)}
+  .tagpick{border:1px solid #ecd9c3;background:#fffaf3;border-radius:999px;padding:6px 10px;font:800 13px 'Nunito',sans-serif;color:#7a5a3a;cursor:pointer;max-width:200px}
+  .tagchip{display:inline-flex;gap:6px;align-items:center;background:#fff0f6;color:#b4236b;border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px}
+  .tagchip button{border:0;background:none;color:inherit;cursor:pointer;font-weight:900;padding:0}
+  .pinbtn{align-self:end;border:0;border-radius:16px;padding:12px 18px;font:800 16px 'Baloo 2','Nunito',sans-serif;background:linear-gradient(135deg,#ff8fb1,#ff6f91);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(255,111,145,.35)}
+  .pinbtn:hover{filter:brightness(1.05)}
+  .count-left{font-size:12px;font-weight:800;color:#b49a80}
+  .notes{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px;padding:10px 4px 4px}
+  .note{position:relative;min-height:170px;padding:30px 18px 14px;border-radius:6px 6px 22px 6px;color:#3b2f2a;
+    box-shadow:0 10px 18px rgba(80,50,20,.16),0 2px 0 rgba(0,0,0,.04);transform:rotate(var(--r));transition:transform .2s;display:flex;flex-direction:column}
+  .note:hover{transform:rotate(0) scale(1.03);z-index:2}
+  .note:after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;border-radius:0 0 22px 0;background:linear-gradient(135deg,rgba(0,0,0,.08) 0 50%,rgba(255,255,255,.7) 50%)}
+  .note .pin{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:44px;height:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+  .note .tape{position:absolute;top:-10px;right:18px;width:54px;height:18px;background:rgba(255,255,255,.55);transform:rotate(8deg);border-radius:3px}
+  .note .txt{font:400 22px 'Patrick Hand','Comic Sans MS','Chalkboard SE','Nunito',system-ui,sans-serif;line-height:1.22;white-space:pre-wrap;word-break:break-word;flex:1}
+  .note .doodle{position:absolute;left:12px;top:8px;font-size:15px;opacity:.45}
+  .note .for{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 4px}
+  .note .for span{background:rgba(255,255,255,.7);border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;color:#7a3e5c}
+  .note .for span.me{background:#ff6f91;color:#fff}
+  .note .by{font-size:12.5px;font-weight:800;color:rgba(59,47,42,.75);margin-top:4px}
+  .note .by small{font-weight:700;opacity:.8}
+  .note .reacts{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+  .note .reacts button{border:0;background:rgba(255,255,255,.65);border-radius:999px;padding:3px 8px;font:800 12.5px 'Nunito',sans-serif;color:#5a463c;cursor:pointer;transition:.12s}
+  .note .reacts button:hover{transform:scale(1.12)}
+  .note .reacts button.mine{background:#fff;box-shadow:0 0 0 2px rgba(37,99,235,.45)}
+  .note .del{position:absolute;top:6px;right:8px;border:0;background:none;font-size:16px;color:rgba(59,47,42,.45);cursor:pointer;font-weight:900}
+  .note .del:hover{color:#c0392b}
+  .note.c-sun{background:linear-gradient(160deg,#fff4b8,#ffe58a)} .note.c-peach{background:linear-gradient(160deg,#ffe2c8,#ffc9a1)}
+  .note.c-pink{background:linear-gradient(160deg,#ffe0ec,#ffc2d8)} .note.c-lilac{background:linear-gradient(160deg,#ece3ff,#d8c8ff)}
+  .note.c-sky{background:linear-gradient(160deg,#dff0ff,#bfe0ff)} .note.c-mint{background:linear-gradient(160deg,#dcf8ea,#b9efd4)}
+  .note.drop{animation:drop .7s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes drop{0%{opacity:0;transform:translateY(-60px) rotate(-12deg) scale(.7)}100%{opacity:1;transform:rotate(var(--r))}}
+  .wall-empty{position:relative;text-align:center;padding:26px;color:#9a7f66;font-weight:800}
+  .flyowl{position:fixed;left:0;top:0;z-index:60;width:70px;height:78px;pointer-events:none}
+
+  /* shout-out celebration */
+  .celebrate{position:fixed;inset:0;z-index:70;background:rgba(10,20,60,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadein .3s}
+  @keyframes fadein{from{opacity:0}}
+  .celebrate .ccard{background:#fff;border-radius:28px;max-width:520px;width:100%;padding:26px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.3);animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes pop{from{transform:scale(.7);opacity:0}}
+  .celebrate h2{font-size:30px;color:var(--navy);margin:6px 0 4px}
+  .celebrate .from{background:#fff4f8;border-radius:16px;padding:12px 14px;margin:10px 0;text-align:left;font:400 20px 'Patrick Hand','Comic Sans MS','Chalkboard SE','Nunito',system-ui,sans-serif;color:#4a2b3a}
+  .celebrate .from b{display:block;font:800 13px 'Nunito',sans-serif;color:#b4236b;margin-bottom:2px}
+  .celebrate button{border:0;border-radius:16px;padding:12px 22px;font:800 16px 'Baloo 2','Nunito',sans-serif;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;cursor:pointer;margin-top:8px}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+  @media (max-width:900px){ .compose{grid-template-columns:1fr} }
+
+  /* files */
+  .finder{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+  .search{display:flex;align-items:center;gap:10px;background:var(--sky-2);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+  .search:focus-within{border-color:var(--blue-2);background:#fff}
+  .search input{border:0;outline:0;background:transparent;font:700 16px 'Nunito',system-ui,sans-serif;color:var(--ink);width:100%}
+  .results{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+  .file{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+  .file:hover{border-color:#b7cbf2;background:var(--sky-2);text-decoration:none}
+  .ficon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:800 11px 'Nunito',system-ui,sans-serif;color:#fff}
+  .file .t{font-weight:800;font-size:14px;line-height:1.3;word-break:break-word}
+  .file .p{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .key{font-size:11px;font-weight:800;color:#8a5a00;background:#fff4d6;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+  .finder-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted);font-weight:700}
+
+  footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(40px);opacity:0;background:var(--navy);color:#fff;font-weight:800;
+    padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);transition:.25s ease;z-index:20;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* owl animation */
+  .owl .lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:blink 5s infinite}
+  .owl .lid.r{animation-delay:.02s}
+  .owl .body-g{animation:bob 3.2s ease-in-out infinite;transform-origin:100px 190px}
+  .owl .wing-r{transform-box:fill-box;transform-origin:20% 15%}
+  .owl-slot:hover .wing-r,.owl.wave .wing-r{animation:wave .9s ease-in-out 2}
+  .owl .pupil{transition:transform .2s ease}
+  @keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .hello{padding:150px 18px 54px 18px}
+    .owl-slot{left:50%;top:6px;bottom:auto;transform:translateX(-50%);width:130px;height:150px}
+    .bubble:before{left:50%;top:-12px;transform:translateX(-50%);border:12px solid transparent;border-bottom-color:#fff;border-top:0}
+    .next{grid-template-columns:1fr}
+    .cards,.results{grid-template-columns:1fr}
+    .brand small{display:none}
+  }
+</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f9ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  [hidden]{display:none!important}
+  body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  @media (max-width:900px){ input,select,textarea{font-size:16px!important} } /* smaller text makes iPhones zoom in */
+  #gate{min-height:88vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .gcard{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:26px 22px;max-width:400px;width:100%;text-align:center}
+  .gcard img{width:112px;height:112px;border-radius:26px}
+  .gcard h1{font-size:28px;color:var(--navy);margin:14px 0 6px}
+  .gcard p{margin:0 0 14px;color:var(--muted);font-weight:700;line-height:1.45}
+  .gcard ol{text-align:left;margin:0 0 16px;padding-left:24px;font-weight:700;line-height:1.5}
+  .gcard li{margin-bottom:8px}
+  .gcard input{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font:700 16px 'Nunito',system-ui,sans-serif;margin-bottom:10px;text-align:center;color:var(--ink)}
+  #gCode{letter-spacing:.3em;font-size:22px!important}
+  .gbtn{width:100%;min-height:48px;border:0;border-radius:14px;font:800 16px 'Nunito',system-ui,sans-serif;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;cursor:pointer}
+  .gbtn:disabled{opacity:.6}
+  .glink{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--blue);font:700 14px 'Nunito',system-ui,sans-serif;cursor:pointer}
+  .gerr{color:#c22f2f!important;min-height:0}
+  #appAsk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:12px 16px;margin-bottom:14px;font-weight:700}
+  #appAsk span{flex:1 1 200px}
+  #appAsk .gbtn,#appAsk .glink{width:auto;padding:0 16px;margin:0}
+  #appSheet{position:fixed;inset:0;z-index:60;background:rgba(15,31,85,.5);display:flex;align-items:flex-end;justify-content:center}
+  #appSheet .gcard{max-width:520px;max-height:86vh;overflow:auto;border-radius:26px 26px 0 0;text-align:left;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  #appSheet h2{font-size:22px;color:var(--navy);margin:0 0 10px}
+  #appSheet h2:not(:first-child){margin-top:22px}
+  .arow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line);font-weight:700;word-break:break-word}
+  .arow input{width:24px;height:24px;margin:0;flex:none}
+  .arow button{border:0;background:#fdecec;color:#b42323;border-radius:10px;min-height:40px;padding:0 12px;font:800 13px 'Nunito',system-ui,sans-serif;cursor:pointer;flex:none}
+</style>
+</head>
+<body>
+<main id="gate"><div class="gcard" id="gcard"><img src="icons/icon-192.png" alt=""><h1>Hoo-hoo!</h1><p>Waking Blu up...</p></div></main>
+<div class="wrap" id="blu" hidden>
+
+  <div class="top">
+    <div class="brand"><span id="logoOwl" style="width:38px;height:38px;display:inline-block"></span>Blu <small>SCORE IT assistant</small></div>
+    <div class="top-links" id="topLinks"></div>
+  </div>
+
+  <section class="hero">
+    <div class="hello">
+      <svg class="stars" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#fff"><circle cx="420" cy="30" r="1.6"/><circle cx="520" cy="70" r="1.2"/><circle cx="470" cy="120" r="1"/><circle cx="560" cy="160" r="1.6"/><circle cx="360" cy="200" r="1.1"/><circle cx="300" cy="40" r="1"/><circle cx="585" cy="25" r="1.1"/></g>
+        <path d="M545 40a18 18 0 1 0 14 30a14 14 0 1 1 -14 -30z" fill="#ffe08a" opacity=".9"/>
+      </svg>
+      <div class="owl-slot" id="owlSlot" title="Hoo!"></div>
+      <div class="owl-say" id="owlSay"></div>
+      <div class="bubble" id="bubble"></div>
+      <div class="stats" id="stats"></div>
+      <div class="updated" id="updated"></div>
+    </div>
+
+    <aside class="ask">
+      <div class="ask-head"><span class="mini" id="askOwl"></span><div><h2>Ask Blu</h2><p>Regulations, manuals, where a file lives, what's due. Ask me like you'd ask a teammate.</p></div></div>
+      <div class="chips" id="suggest"></div>
+      <a class="btn btn-primary" id="askBtn" href="#">🦉 Ask Blu</a>
+      <div class="tiny" id="askNote">Tapping a question copies it, then opens my chat. Paste it in and I'll answer.</div>
+    </aside>
+  </section>
+
+  <div class="section-title"><h2>Next up</h2><span class="says" id="nextSays"></span></div>
+  <div id="nextUp"></div>
+
+
+  <div class="section-title"><h2 id="todoTitle">My to-do</h2><span class="says" id="todoSays">Tick things off as you go</span></div>
+  <div class="todo">
+    <div class="todo-head"><span class="viewing" id="todoViewing"></span><select class="filter" id="todoWho" hidden></select></div>
+    <div id="todoBody"></div>
+  </div>
+
+  <div class="section-title"><h2>💌 Shout-Outs Wall</h2><span class="says" id="wallSays">Say thank you, cheer someone on, share a win</span></div>
+  <div class="wall-box" id="wallBox">
+    <form class="compose" id="compose">
+      <div>
+        <textarea id="noteText" maxlength="280" placeholder="Leave a note for the team... (thank someone, share a win, cheer them on!)"></textarea>
+        <div class="row" id="swatches"></div>
+        <div class="row"><select class="tagpick" id="tagPick"><option value="">＋ Tag a teammate</option></select><span id="tagChips"></span><span class="count-left" id="countLeft">280</span></div>
+      </div>
+      <button class="pinbtn" id="pinBtn">📌 Pin it!</button>
+    </form>
+    <div class="notes" id="notes"></div>
+  </div>
+
+  <div class="section-title"><h2>All upcoming deadlines</h2><span class="says">Sorted by date, in your time zone</span></div>
+  <div class="toolbar" id="toolbar"></div>
+  <div id="board"></div>
+
+  <div class="section-title"><h2>Find a file</h2><span class="says" id="libSays">Opening my library...</span></div>
+  <div class="finder">
+    <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6b8c" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Try &quot;regulations&quot;, &quot;NORE handover&quot;, &quot;project form&quot;..." autocomplete="off"></label>
+    <div class="results" id="results"></div>
+    <div class="finder-foot"><span id="libCount"></span><span>Can't find it? <a href="#" id="askFile">Ask Blu</a></span></div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+window.startBlu = function(BOOT){
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https:\/\//i.test(String(u||'')) ? String(u) : '';
+  const NAME = BOOT.name || 'Blu';
+  const now = new Date();
+
+  /* ---------- the owl ---------- */
+  /* ---------- seasonal looks ---------- */
+  const todayIso = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); })();
+  function currentLook(){
+    const special = (BOOT.looks || []).find(l => todayIso >= l.from && todayIso <= l.to);
+    if (special) return {kind: special.image ? 'image' : 'lanyard', name: special.name, image: special.image};
+    const md = todayIso.slice(5);
+    if (md >= '12-01' && md <= '12-26') return {kind:'santa', name:'Festive Blu'};
+    if (md >= '12-27' || md <= '01-03') return {kind:'party', name:'Happy New Year'};
+    if (md === '02-14') return {kind:'heart', name:'Valentine Blu'};
+    if (md >= '07-01' && md <= '08-31') return {kind:'shades', name:'Summer Blu'};
+    return null;
+  }
+  const LOOK = currentLook();
+  function lookSvg(){
+    if (!LOOK) return '';
+    if (LOOK.kind === 'santa') return '<g class="look"><path d="M58 38 C62 6 104 -14 150 2 C166 8 176 22 172 34 C160 26 150 22 138 22 C140 28 142 34 142 38 Z" fill="#e5383b"/>' +
+      '<path d="M146 6 C160 10 170 20 172 34" stroke="#b81f2a" stroke-width="3" fill="none" opacity=".5"/>' +
+      '<rect x="52" y="30" width="96" height="16" rx="8" fill="#fff"/><circle cx="172" cy="36" r="10" fill="#fff"/></g>';
+    if (LOOK.kind === 'party') return '<g class="look"><path d="M100 -16 L76 36 L124 36 Z" fill="#7c5cff"/><path d="M88 10 L112 10 M82 23 L118 23" stroke="#ffc23d" stroke-width="5"/>' +
+      '<circle cx="100" cy="-18" r="7" fill="#ff8fb1"/><path d="M76 36 Q100 44 124 36" stroke="#ffc23d" stroke-width="4" fill="none"/></g>';
+    if (LOOK.kind === 'heart') return '<g class="look"><path d="M100 22 C92 8 70 12 76 28 C80 38 100 46 100 46 C100 46 120 38 124 28 C130 12 108 8 100 22 Z" fill="#ff5d8f"/></g>';
+    if (LOOK.kind === 'shades') return '<g class="look"><rect x="40" y="72" width="56" height="30" rx="12" fill="#0b1640"/><rect x="104" y="72" width="56" height="30" rx="12" fill="#0b1640"/>' +
+      '<path d="M96 82 L104 82" stroke="#0b1640" stroke-width="5"/><path d="M50 78 L64 78" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/></g>';
+    if (LOOK.kind === 'image') return '<g class="look"><image href="' + esc(LOOK.image) + '" x="40" y="-24" width="120" height="70" preserveAspectRatio="xMidYMax meet"/></g>';
+    if (LOOK.kind === 'lanyard') return '<g class="look"><path d="M74 126 L96 168 M126 126 L104 168" stroke="#2563eb" stroke-width="4"/>' +
+      '<rect x="80" y="164" width="40" height="30" rx="5" fill="#fff" stroke="#16307f" stroke-width="2"/>' +
+      '<text x="100" y="184" text-anchor="middle" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="11" fill="#16307f">' + esc(String(LOOK.name).slice(0,6)) + '</text></g>';
+    return '';
+  }
+  function owlSvg(size){
+    return '<svg class="owl" viewBox="' + (LOOK ? '0 -24 200 244' : '0 0 200 220') + '" width="'+(size||'100%')+'" height="'+(size||'100%')+'" aria-label="'+esc(NAME)+' the owl" role="img">'+
+    '<defs><linearGradient id="ob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7bff"/><stop offset="1" stop-color="#1f3fa8"/></linearGradient>'+
+    '<radialGradient id="oi" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#7fd3ff"/><stop offset=".55" stop-color="#1e9bff"/><stop offset="1" stop-color="#1257c9"/></radialGradient></defs>'+
+    '<ellipse cx="100" cy="212" rx="52" ry="6" fill="#0b1640" opacity=".25"/>'+
+    '<g class="body-g">'+
+      '<path d="M48 52 L58 14 L80 40 Z" fill="#2a56d6"/><path d="M152 52 L142 14 L120 40 Z" fill="#2a56d6"/>'+
+      '<path d="M100 30c-46 0-66 34-66 78v42c0 36 30 58 66 58s66-22 66-58v-42c0-44-20-78-66-78z" fill="url(#ob)"/>'+
+      '<path d="M40 118c-14 12-16 42-4 58 10-6 18-28 16-52z" fill="#1c3a9e"/>'+
+      '<g class="wing-r"><path d="M160 118c14 12 16 42 4 58-10-6-18-28-16-52z" fill="#1c3a9e"/></g>'+
+      '<ellipse cx="100" cy="160" rx="42" ry="44" fill="#dce8ff"/>'+
+      '<g fill="none" stroke="#9db8f0" stroke-width="3" stroke-linecap="round"><path d="M84 146q5 6 10 0"/><path d="M106 146q5 6 10 0"/><path d="M74 164q5 6 10 0"/><path d="M95 164q5 6 10 0"/><path d="M116 164q5 6 10 0"/><path d="M85 182q5 6 10 0"/><path d="M105 182q5 6 10 0"/></g>'+
+      '<circle cx="70" cy="86" r="31" fill="#fff"/><circle cx="130" cy="86" r="31" fill="#fff"/>'+
+      '<circle cx="70" cy="88" r="19" fill="url(#oi)"/><circle cx="130" cy="88" r="19" fill="url(#oi)"/>'+
+      '<g class="pupil"><circle cx="72" cy="89" r="9" fill="#0b1640"/><circle cx="132" cy="89" r="9" fill="#0b1640"/>'+
+      '<circle cx="76" cy="84" r="4" fill="#fff"/><circle cx="136" cy="84" r="4" fill="#fff"/><circle cx="67" cy="95" r="2" fill="#fff" opacity=".8"/><circle cx="127" cy="95" r="2" fill="#fff" opacity=".8"/></g>'+
+      '<ellipse class="lid" cx="70" cy="86" rx="32" ry="32" fill="#2b5be0"/><ellipse class="lid r" cx="130" cy="86" rx="32" ry="32" fill="#2b5be0"/>'+
+      '<path d="M52 58q18-12 36 2" stroke="#16307f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M148 58q-18-12-36 2" stroke="#16307f" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+      '<ellipse cx="48" cy="112" rx="9" ry="5.5" fill="#ff8fb1" opacity=".55"/><ellipse cx="152" cy="112" rx="9" ry="5.5" fill="#ff8fb1" opacity=".55"/>'+
+      '<path d="M92 108 L100 104 L108 108 L100 122 Z" fill="#ffc23d" stroke="#e59b00" stroke-width="1.5" stroke-linejoin="round"/>'+
+      '<path d="M86 126q14 12 28 0" stroke="#0b1640" stroke-width="3.4" fill="none" stroke-linecap="round"/>'+
+      '<g fill="#ffc23d" stroke="#e59b00" stroke-width="1.5"><path d="M80 204c-6 0-10 6-8 8h18c1-4-3-8-10-8z"/><path d="M120 204c-6 0-10 6-8 8h18c1-4-3-8-10-8z"/></g>'+
+      lookSvg() +
+    '</g></svg>';
+  }
+  $('#owlSlot').innerHTML = owlSvg();
+  $('#askOwl').innerHTML = owlSvg(56);
+  $('#logoOwl').innerHTML = owlSvg(38);
+
+  // the eyes follow the mouse a little
+  document.addEventListener('mousemove', e => {
+    document.querySelectorAll('.owl .pupil').forEach(p => {
+      const r = p.ownerSVGElement.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width/2)) / 400));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height/2)) / 400));
+      p.setAttribute('transform', 'translate(' + (dx*6).toFixed(1) + ',' + (dy*5).toFixed(1) + ')');
+    });
+  });
+
+  /* ---------- dates ---------- */
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function dueAt(it){
+    if (!it.date) return null;
+    const [y,m,d] = it.date.split('-').map(Number);
+    let hh = 23, mm = 59;
+    const t = String(it.time||'').match(/(\d{1,2}):(\d{2})/);
+    if (t){ hh = +t[1]; mm = +t[2]; }
+    return new Date(Date.UTC(y, m-1, d, hh, mm));
+  }
+  function localTime(dt){ return dt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+  function rel(dt){
+    const ms = dt - now, h = ms/36e5, days = Math.floor((startOfDay(dt) - startOfDay(now)) / 864e5);
+    if (ms < 0) return {txt: days === 0 ? 'earlier today' : (-days === 1 ? 'yesterday' : (-days) + ' days ago'), col:'#8a94ad'};
+    if (h < 24 && days === 0) return {txt:'today', col:'var(--coral)'};
+    if (days === 1) return {txt:'tomorrow', col:'var(--coral)'};
+    if (days <= 7) return {txt:'in ' + days + ' days', col:'var(--orange)'};
+    if (days <= 31) return {txt:'in ' + days + ' days', col:'var(--blue)'};
+    const w = Math.round(days/7); return {txt: days < 70 ? 'in ' + w + ' weeks' : 'in ' + Math.round(days/30) + ' months', col:'var(--violet)'};
+  }
+  function startOfDay(d){ const x = new Date(d); x.setHours(0,0,0,0); return x; }
+
+  /* ---------- data ---------- */
+  const items = (BOOT.items || []).map(it => Object.assign({}, it, {due: dueAt(it)}));
+  const reminders = items.filter(i => !i.due);
+  const dated = items.filter(i => i.due).sort((a,b) => a.due - b.due);
+  const passDays = BOOT.showPassedDays || 7;
+  const upcoming = dated.filter(i => i.due >= now || /asap/i.test(i.label));
+  const passed = dated.filter(i => i.due < now && !/asap/i.test(i.label) && (now - i.due) < passDays*864e5).reverse();
+  const deadlinesOnly = upcoming.filter(i => i.type !== 'Event');
+  const weekEnd = new Date(startOfDay(now).getTime() + 8*864e5);
+  const thisWeek = upcoming.filter(i => i.due < weekEnd);
+
+  /* ---------- hero ---------- */
+  const firstDeadline = deadlinesOnly.find(i => i.due >= now) || deadlinesOnly[0];
+  let line;
+  if (thisWeek.length){
+    line = 'I gathered all the upcoming deadlines for you. There ' + (thisWeek.length === 1 ? 'is <b>1 thing</b>' : 'are <b>' + thisWeek.length + ' things</b>') +
+      ' in the next 7 days' + (firstDeadline ? ', and the closest deadline is <b>' + esc(firstDeadline.title) + '</b> (' + (/asap/i.test(firstDeadline.label) ? 'as soon as possible' : rel(firstDeadline.due).txt) + ').' : '.');
+  } else if (upcoming.length){
+    line = 'I gathered all the upcoming deadlines for you. The week looks calm. Next on the list: <b>' + esc(upcoming[0].title) + '</b>, ' + rel(upcoming[0].due).txt + '.';
+  } else {
+    line = 'I checked the score.it emails and our folders, and nothing is due right now. Enjoy it, it never lasts long!';
+  }
+  const greet = BOOT.greeting ? esc(BOOT.greeting) : 'Hoo-hoo! I\'m ' + esc(NAME) + ', the SCORE IT owl.';
+  const ME = BOOT.me || {};
+  const hiName = ME.first ? 'Hoo-hoo, ' + esc(ME.first) + '! 👋' : 'Hoo-hoo! 👋';
+  $('#bubble').innerHTML = '<span class="hi">' + hiName + '</span>' + greet.replace(/^Hoo-hoo!\s*/,'') + '<br><br>' + line;
+  const TIPS = ['Monthly reports are due on the 25th. Write a little each week and the 25th is easy.',
+    'Every email to NOREs or externals goes to the SCORE Director for a check first.',
+    'Collecting personal data? Make the form inside the GDPR - Deletion folder and fill the Data Registry 3 days before.',
+    'Design requests go in the PRC Tracking Sheet: 2 days ahead for small things, 1 to 2 weeks for big ones.',
+    'Use [URG] for 24 hours, [TS] for 72 hours, [RSVP] when you need a reply and [FYI] for information.',
+    'Not sure where something goes? Ask me in the chat. I read the Blu Guide.',
+    'Put your deadlines in the subject like [DL: 15/12] and I will find them on my own.',
+    'Workshop proposals reach the SCORE Director and CBDA at least 3 days before the deadline.',
+    'New idea? Pitch it to the SCORE Director, then add it to the Ideation Sheet with a concept note.',
+    'Add a shortcut to the SCORE IT Folder in your own Drive. Future you says thanks.',
+    'Your Contacts & Availability row helps the team reach you. Keep it up to date.',
+    'NORE Folder rule: upload to [02] Documents first, then add a shortcut where it belongs.',
+    'Never delete an old file in the NORE Folder. Move it to the archive folder instead.',
+    'Workshop reports are due within 1 month of the last day.',
+    'A shout-out on the wall takes 20 seconds and makes someone\'s day.',
+    'Tick things off as you go. I throw confetti when your list is clear.',
+    'Regulation questions? Ask me for the article number so you can quote it.',
+    'Activations: the RA emails the NMO, copying the SCORE Director, the Regional Director and the GA.',
+    'Exchange condition changes need the NORE\'s email, internal approval, then an announcement on the NORE server.',
+    'Owls can turn their heads 270 degrees. I use it to watch every deadline at once.',
+    'Drink some water. Even owls need a break between emails.',
+    'IT OLMs happen in the last week of the month. Fill the LettuceMeet early.',
+    'Proud of something you did? Put it in your report\'s Top Five Achievements.',
+    'Stuck on something? Struggles go in your report too. That is how the team can help.',
+    'The SCORE Regulations Post-AM26 are the ones that count. Older versions are outdated.',
+    'Keep your report under 800 words. Short and clear beats long.',
+    'Add your own tasks to My to-do so everything lives in one place.',
+    'You can add any deadline to your Google Calendar with one click.',
+    'Your monthly report tab is linked in your to-do list. No more hunting for it.',
+    'Hoo-hoo! That is owl for "you are doing great".'];
+  const doy = Math.floor((startOfDay(now) - new Date(now.getFullYear(), 0, 0)) / 864e5);
+  $('#bubble').insertAdjacentHTML('beforeend', '<div class="tip">🦉 <b>Owl tip:</b> ' + esc(TIPS[doy % TIPS.length]) + '</div>');
+  if (LOOK) $('.hello').insertAdjacentHTML('beforeend', '<div class="look-tag">' + esc(LOOK.kind === 'image' || LOOK.kind === 'lanyard' ? 'Blu is ready for ' + LOOK.name + '!' : LOOK.name) + '</div>');
+  const monthEnd = new Date(startOfDay(now).getTime() + 31*864e5);
+  $('#stats').innerHTML =
+    '<div class="stat"><b>' + thisWeek.length + '</b>this week</div>' +
+    '<div class="stat"><b>' + upcoming.filter(i => i.due < monthEnd).length + '</b>next 30 days</div>' +
+    '<div class="stat"><b>' + upcoming.length + '</b>on my radar</div>';
+  $('#updated').textContent = BOOT.lastUpdated ? 'Last checked ' + BOOT.lastUpdated : '';
+
+  const fun = ['Hoo! You found my tickle spot.', 'I read every score.it email so you can sleep. Owls don\'t, anyway.',
+    'Fun fact: a group of owls is called a parliament. A group of SCORE IT is called a dream team.',
+    'Have you left a shout-out today? Someone deserves one.',
+    'I may be small, but I never miss a deadline.',
+    'Did you tick anything off today? I love a good tick.',
+    'Tip: the Regulations are my favourite bedtime reading. Ask me anything about them.',
+    'If a deadline is missing, add a row to the Blu Data sheet and I\'ll show it here.',
+    'Hoo knows where the NORE Handover manual is? I do. Try the file finder below.'];
+  let funI = 0;
+  $('#owlSlot').addEventListener('click', () => {
+    const o = $('#owlSlot .owl'); o.classList.remove('wave'); void o.offsetWidth; o.classList.add('wave');
+    say(fun[funI++ % fun.length]);
+  });
+
+  /* ---------- top links + ask ---------- */
+  const links = [];
+  if (safeUrl(BOOT.tutorialLink)) links.push('<a class="pill tut" href="' + esc(BOOT.tutorialLink) + '">🎬 Watch tutorial</a>');
+  if (safeUrl(BOOT.regulationsLink)) links.push('<a class="pill" href="' + esc(BOOT.regulationsLink) + '">📘 SCORE Regulations</a>');
+  if (safeUrl(BOOT.dataSheetLink)) links.push('<a class="pill" href="' + esc(BOOT.dataSheetLink) + '">✏️ Edit deadlines</a>');
+  if (ME.email) links.unshift('<span class="whoami" title="' + esc(ME.email) + '">🦉 ' + esc(ME.name) + (ME.position ? ' <span>· ' + esc(ME.position) + '</span>' : '') + '</span>');
+  $('#topLinks').innerHTML = links.join('');
+
+  const QUESTIONS = ['What does the SCORE Regulations say about NORE voting rights?', 'Where is the NORE Handover manual?',
+    'What is due this week for the SCORE IT?', 'How do NOREs update their projects before MM27?', 'Which template do I use for an Exchange Conditions document?'];
+  $('#suggest').innerHTML = QUESTIONS.map(q => '<button class="q" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('');
+  const gem = safeUrl(BOOT.gemLink);
+  if (!gem){ $('#askNote').innerHTML = 'My chat is not connected yet. The SCORE Director pastes the Gem link in the <b>Settings</b> tab of the Blu Data sheet.'; }
+  function openGem(q){
+    if (q) copy(q);
+    if (!gem){ toast('My chat is not connected yet. Ask the SCORE Director to add the Gem link.'); return; }
+    window.open(gem, '_blank', 'noopener');
+    toast(q ? 'Question copied! Paste it into the chat with ' + NAME + '.' : 'Opening ' + NAME + '...');
+  }
+  $('#askBtn').addEventListener('click', e => { e.preventDefault(); openGem(''); });
+  $('#suggest').addEventListener('click', e => { const b = e.target.closest('.q'); if (b) openGem(b.dataset.q); });
+  $('#askFile').addEventListener('click', e => { e.preventDefault(); const v = $('#q').value.trim(); openGem(v ? 'Where can I find ' + v + '?' : ''); });
+
+  function copy(text){
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(fallback); return; } } catch(e) {}
+    fallback();
+    function fallback(){ const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
+  }
+  function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200); }
+
+  /* ---------- next up ---------- */
+  function renderNext(){
+    const it = firstDeadline;
+    if (!it){ $('#nextUp').innerHTML = '<div class="empty">Nothing urgent. ' + esc(NAME) + ' is keeping watch. 🦉</div>'; $('#nextSays').textContent=''; return; }
+    const r = rel(it.due), ms = Math.max(0, it.due - new Date());
+    const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4);
+    const when = it.label ? esc(it.label) : (DOW[it.due.getUTCDay()] + ' ' + it.due.getUTCDate() + ' ' + MON[it.due.getUTCMonth()] + (it.time ? ', ' + esc(it.time) + ' GMT (' + localTime(it.due) + ' your time)' : ''));
+    $('#nextSays').textContent = 'The closest deadline I found';
+    $('#nextUp').innerHTML = '<div class="next" style="--accent:' + r.col + '"><div style="font-size:44px">⏰</div><div>' +
+      '<div class="label">' + (/asap/i.test(it.label) ? 'As soon as possible' : esc(r.txt) + ' · ' + when) + '</div><h3>' + esc(it.title) + '</h3><p>' + esc(it.what) + '</p>' +
+      '<div class="actions">' + (safeUrl(it.link) ? '<a class="act main" href="' + esc(it.link) + '">' + esc(it.linkLabel || 'Open') + ' →</a>' : '') +
+      (safeUrl(it.sourceLink) ? '<a class="act" href="' + esc(it.sourceLink) + '">✉️ Open the email</a>' : '') + '</div></div>' +
+      (/asap/i.test(it.label) ? '<div class="count"><div><b>ASAP</b><span>do it now</span></div></div>' :
+      '<div class="count"><div><b>' + d + '</b><span>days</span></div><div><b>' + h + '</b><span>hours</span></div><div><b>' + m + '</b><span>min</span></div></div>') + '</div>';
+  }
+
+  /* ---------- board ---------- */
+  let typeFilter = 'All', whoFilter = 'Everyone';
+  const whoValues = ['Everyone'].concat(Array.from(new Set(items.map(i => i.who).filter(Boolean))).sort());
+  $('#toolbar').innerHTML = ['All','Deadline','Event'].map(t => '<button class="filter' + (t==='All'?' on':'') + '" data-t="' + t + '">' + (t==='All'?'Everything':t+'s') + '</button>').join('') +
+    '<select class="filter" id="who">' + whoValues.map(w => '<option>' + esc(w) + '</option>').join('') + '</select>';
+  $('#toolbar').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return;
+    typeFilter = b.dataset.t; document.querySelectorAll('#toolbar button').forEach(x => x.classList.toggle('on', x === b)); renderBoard(); });
+  $('#who').addEventListener('change', e => { whoFilter = e.target.value; renderBoard(); });
+
+  function card(it){
+    const r = it.due ? rel(it.due) : null;
+    const dateBox = ((it.label && !it.time && !/^\d/.test(it.label)) || !it.due) ? '<div class="date lbl">' + esc(it.label || 'Always') + '</div>' :
+      '<div class="date"><div class="m">' + MON[it.due.getUTCMonth()] + '</div><div class="d">' + it.due.getUTCDate() + '</div><div class="w">' + DOW[it.due.getUTCDay()] + '</div></div>';
+    const labelBox = (it.label && !it.time && !/^\d/.test(it.label)) || !it.due;
+    const timeTxt = it.time ? esc(it.time) + ' GMT · ' + localTime(it.due) + ' your time' : (it.label && !labelBox ? esc(it.label) : '');
+    return '<article class="card">' + dateBox + '<div><h4>' + esc(it.title) + '</h4><p class="what">' + esc(it.what) + '</p>' +
+      (String(it.what||'').length > 150 ? '<button class="more">Read more</button>' : '') +
+      '<div class="meta">' + (r ? '<span class="tag due" style="background:' + r.col + '">' + (/asap/i.test(it.label) ? 'ASAP' : esc(r.txt)) + '</span>' : '') +
+      (timeTxt ? '<span class="tag">🕒 ' + timeTxt + '</span>' : '') +
+      (it.type === 'Event' ? '<span class="tag">📅 Event</span>' : '') + (it.who ? '<span class="tag">👥 ' + esc(it.who) + '</span>' : '') +
+      (it.category ? '<span class="tag">' + esc(it.category) + '</span>' : '') +
+      (/needs check/i.test(it.status) ? '<span class="tag auto" title="Blu found this in an email by itself. Double-check the details.">✨ auto-added</span>' : '') + '</div>' +
+      '<div class="actions">' + (safeUrl(it.link) ? '<a class="act main" href="' + esc(it.link) + '">' + esc(it.linkLabel || 'Open') + ' →</a>' : '') +
+      (safeUrl(it.sourceLink) ? '<a class="act" href="' + esc(it.sourceLink) + '" title="' + esc(it.source) + '">✉️ Email</a>' : (it.source ? '<span class="act" title="' + esc(it.source) + '">ℹ️ ' + esc(String(it.source).split('(')[0].replace(/^Email:\s*/,'').slice(0,40)) + '</span>' : '')) +
+      '</div></div></article>';
+  }
+  function keep(it){ return (typeFilter === 'All' || it.type === typeFilter) && (whoFilter === 'Everyone' || it.who === whoFilter); }
+  function group(title, list, emoji){
+    const l = list.filter(keep); if (!l.length) return '';
+    return '<div class="group"><h3>' + emoji + ' ' + title + ' <span class="n">' + l.length + '</span></h3><div class="cards">' + l.map(card).join('') + '</div></div>';
+  }
+  function renderBoard(){
+    const today = startOfDay(now).getTime();
+    const inDays = i => Math.floor((startOfDay(i.due) - today)/864e5);
+    let html = group('Today and ASAP', upcoming.filter(i => /asap/i.test(i.label) || inDays(i) <= 0), '🔥') +
+      group('This week', upcoming.filter(i => !/asap/i.test(i.label) && inDays(i) >= 1 && inDays(i) <= 7), '📌') +
+      group('Later this month', upcoming.filter(i => !/asap/i.test(i.label) && inDays(i) > 7 && inDays(i) <= 31), '🗓️') +
+      group('Coming up later', upcoming.filter(i => !/asap/i.test(i.label) && inDays(i) > 31), '🔭') +
+      group('Always remember', reminders, '💡');
+    if (!html) html = '<div class="empty">Nothing matches this filter. Try "Everything".</div>';
+    const p = passed.filter(keep);
+    if (p.length) html += '<details class="passed"><summary>⏳ Just passed (' + p.length + ') ▾</summary><div class="cards">' + p.map(card).join('') + '</div></details>';
+    $('#board').innerHTML = html;
+  }
+  $('#board').addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return;
+    const c = b.closest('.card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Show less' : 'Read more'; });
+
+
+  /* ---------- to-do ---------- */
+  const PEOPLE = BOOT.people || [];
+  const nameOf = email => { const p = PEOPLE.find(x => x.email === email); return p ? (p.name || p.position || email) : email; };
+  const firstOf = email => { if (email === ME.email) return 'My'; const p = PEOPLE.find(x => x.email === email);
+    return (p && p.name ? p.name.split(/\s+/)[0] : (p && p.position) || email) + "'s"; };
+  let view = { owner: ME.email, editable: true, tasks: (BOOT.myTodos || {}).tasks || [], itDone: (BOOT.myTodos || {}).itDone || {} };
+  function call(fn, ...args){
+    return new Promise((ok, no) => {
+      if (window.google && google.script && google.script.run){ google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e))[fn](...args); }
+      else if (window.BLU_API){ Promise.resolve(window.BLU_API(fn, ...args)).then(ok, no); }
+      else no(new Error('offline'));
+    });
+  }
+  const itList = items.filter(i => i.type !== 'Event' && i.due && (/asap/i.test(i.label) || (i.due >= now && (i.due - now) < 31*864e5) || (i.due < now && (now - i.due) < passDays*864e5)))
+    .sort((a,b) => a.due - b.due);
+  function dateOnly(iso){ const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); }
+  function dueChip(dt, asap){
+    if (asap) return '<span class="chip" style="background:var(--coral)">ASAP</span>';
+    const r = rel(dt); return '<span class="chip" style="background:' + r.col + '">' + esc(r.txt) + '</span>';
+  }
+  function ymd(d){ return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0'); }
+  function utcStamp(d){ return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); }
+  /** Google Calendar "add event" link. allDay: a local Date for that day; or start: the deadline time (a 30 min event ending at the deadline). */
+  function calLink(title, opts, details){
+    let dates;
+    if (opts.start){ dates = utcStamp(new Date(opts.start.getTime() - 30*6e4)) + "/" + utcStamp(opts.start); }
+    else { const d = opts.allDay, n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); dates = ymd(d) + '/' + ymd(n); }
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + dates +
+      '&details=' + encodeURIComponent((details ? details + '\n\n' : '') + 'Added from Blu, the SCORE IT owl.');
+  }
+  const calBtn = href => '<a class="cal" href="' + esc(href) + '" title="Add to my Google Calendar">📅 Add to calendar</a>';
+  function taskRow(t){
+    const d = t.deadline ? dateOnly(t.deadline) : null;
+    const late = d && d < startOfDay(now);
+    const when = d ? DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] : 'No deadline';
+    const chip = d && !t.done ? (late ? '<span class="chip" style="background:var(--coral)">overdue</span>' :
+      (startOfDay(d).getTime() === startOfDay(now).getTime() ? '<span class="chip" style="background:var(--coral)">today</span>' : dueChip(new Date(d.getTime() + 864e5 - 6e4)))) : '';
+    return '<div class="ti' + (t.done ? ' done' : '') + (late ? ' late' : '') + '" data-id="' + esc(t.id) + '">' +
+      '<input type="checkbox" data-act="toggle"' + (t.done ? ' checked' : '') + (view.editable ? '' : ' disabled') + ' aria-label="Done">' +
+      '<div><div class="tt">' + esc(t.text) + '</div><div class="ts">📅 ' + when + (t.done && t.doneAt ? ' · done ' + esc(String(t.doneAt).slice(0,10)) : '') + '</div></div>' +
+      '<div style="display:flex;gap:6px;align-items:center">' + chip + (view.editable && !t.done ? calBtn(calLink(t.text, {allDay: d || startOfDay(now)}, '')) : '') + (view.editable ? '<button class="x" data-act="edit" title="Edit">✎</button><button class="x" data-act="remove" title="Delete">×</button>' : '') + '</div></div>';
+  }
+  function itRow(it){
+    const done = !!view.itDone[it.id];
+    const asap = /asap/i.test(it.label);
+    const late = !asap && it.due < now;
+    const when = asap ? 'As soon as possible' : DOW[it.due.getUTCDay()] + ' ' + it.due.getUTCDate() + ' ' + MON[it.due.getUTCMonth()] + (it.time ? ', ' + esc(it.time) + ' GMT' : '');
+    return '<div class="ti' + (done ? ' done' : '') + (late ? ' late' : '') + '" data-ref="' + esc(it.id) + '">' +
+      '<input type="checkbox" data-act="tickIt"' + (done ? ' checked' : '') + (view.editable ? '' : ' disabled') + ' aria-label="Done">' +
+      '<div><div class="tt">' + esc(it.title) + '</div><div class="ts">📅 ' + when + (it.who ? ' · 👥 ' + esc(it.who) : '') +
+      (safeUrl(it.link) ? ' · <a href="' + esc(it.link) + '">' + esc(it.linkLabel || 'Open') + '</a>' : '') + '</div></div>' +
+      '<div style="display:flex;gap:6px;align-items:center">' + (done ? '' : (late ? '<span class="chip" style="background:var(--coral)">passed</span>' : dueChip(it.due, asap))) +
+      (view.editable && !done && !late ? calBtn(calLink(it.title, it.time && !asap ? {start: it.due} : {allDay: asap ? startOfDay(now) : new Date(it.due.getUTCFullYear(), it.due.getUTCMonth(), it.due.getUTCDate())},
+        [it.what, it.link ? (it.linkLabel || 'Link') + ': ' + it.link : ''].filter(Boolean).join('\n'))) : '') + '</div></div>';
+  }
+  function renderTodo(){
+    const mine = view.owner === ME.email;
+    $('#todoTitle').textContent = mine ? 'My to-do' : firstOf(view.owner) + ' to-do';
+    const open = view.tasks.filter(t => !t.done).sort((a,b) => (a.deadline || '9999') < (b.deadline || '9999') ? -1 : (a.deadline || '9999') > (b.deadline || '9999') ? 1 : String(a.created).localeCompare(String(b.created)));
+    const done = view.tasks.filter(t => t.done).sort((a,b) => String(b.doneAt).localeCompare(String(a.doneAt)));
+    const itOpen = itList.filter(i => !view.itDone[i.id]), itDoneL = itList.filter(i => view.itDone[i.id]);
+    $('#todoSays').textContent = open.length + itOpen.length ? (open.length + itOpen.length) + ' still to do' : 'All clear!';
+    let h = mine ? '' : '<div class="viewonly">👀 You are looking at ' + esc(nameOf(view.owner)) + '\'s list. Only they can change it.</div>';
+    h += '<div class="todo-cols"><div class="todo-col"><h3>📬 From the SCORE IT <span class="n">' + itOpen.length + '</span></h3>' + reportRow(view.owner) +
+      (itOpen.length ? itOpen.map(itRow).join('') : '<div class="empty">Nothing from the IT emails right now.</div>') +
+      (itDoneL.length ? '<details class="donebox"><summary>✅ Done (' + itDoneL.length + ') ▾</summary>' + itDoneL.map(itRow).join('') + '</details>' : '') + '</div>' +
+      '<div class="todo-col"><h3>📝 ' + (mine ? 'My own tasks' : 'Own tasks') + ' <span class="n">' + open.length + '</span></h3>' +
+      (view.editable ? '<form class="addrow" id="addForm"><input id="newText" maxlength="300" placeholder="Add a task..." autocomplete="off"><input id="newDate" type="date" title="Deadline (optional)"><button>Add</button></form>' : '') +
+      (open.length ? open.map(taskRow).join('') : '<div class="empty">' + (mine ? 'Nothing here yet. Add your first task above.' : 'No open tasks.') + '</div>') +
+      (done.length ? '<details class="donebox"><summary>✅ Done (' + done.length + ') ▾</summary>' + done.map(taskRow).join('') + '</details>' : '') + '</div></div>';
+    $('#todoBody').innerHTML = h;
+    $('#todoViewing').textContent = '';
+  }
+  function renderTeam(rows){
+    $('#todoTitle').textContent = 'Team to-do overview';
+    $('#todoSays').textContent = 'Open personal tasks per person';
+    const itIds = itList.map(i => i.id);
+    $('#todoBody').innerHTML = '<table class="team"><tr><th>Who</th><th>Open tasks</th><th>Overdue</th><th>Next deadline</th><th>IT items ticked</th><th>' + (REPORTS ? esc(REPORTS.abbr) + ' report' : 'Report') + '</th></tr>' +
+      rows.map(r => '<tr data-email="' + esc(r.email) + '"><td>' + esc(r.name || r.position || r.email) + (r.position && r.name ? '<div style="font-size:12px;color:var(--muted)">' + esc(r.position) + '</div>' : '') + '</td>' +
+        '<td>' + r.open + '</td><td class="' + (r.overdue ? 'bad' : '') + '">' + r.overdue + '</td><td>' + (r.next ? esc(r.next) : '-') + '</td>' +
+        '<td>' + r.itTicked.filter(x => itIds.indexOf(x) > -1).length + ' / ' + itIds.length + '</td>' +
+        '<td>' + (REPORTS ? (reportFor(r.email) ? '<a href="' + esc(reportFor(r.email).link) + '">' + rChip(reportFor(r.email)) + '</a>' : '-') : '...') + '</td></tr>').join('') + '</table>' +
+      '<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:700">Click a name to open their list.</div>';
+  }
+  function load(owner){
+    if (owner === '__team'){ $('#todoBody').innerHTML = '<div class="empty">Gathering everyone\'s lists...</div>';
+      call('getTeamOverview').then(renderTeam).catch(e => { $('#todoBody').innerHTML = '<div class="empty">' + esc(e.message || 'Could not load the team overview.') + '</div>'; }); return; }
+    $('#todoBody').style.opacity = .55;
+    call('getTodos', owner).then(r => { view = { owner: r.owner, editable: r.editable, tasks: r.tasks, itDone: r.itDone }; $('#todoBody').style.opacity = 1; renderTodo(); })
+      .catch(e => { $('#todoBody').style.opacity = 1; toast(e.message || 'Could not open that list.'); });
+  }
+  if (BOOT.canViewOthers && PEOPLE.length){
+    const opts = ['<option value="' + esc(ME.email) + '">📝 My list</option>', '<option value="__team">👥 Team overview</option>'].concat(
+      PEOPLE.filter(p => p.email !== ME.email).map(p => '<option value="' + esc(p.email) + '">' + esc(p.name || p.position) + (p.name && p.position ? ' · ' + esc(p.position) : '') + '</option>'));
+    $('#todoWho').innerHTML = opts.join(''); $('#todoWho').hidden = false;
+    $('#todoWho').addEventListener('change', e => load(e.target.value));
+  }
+  $('#todoBody').addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-email]');
+    if (tr){ $('#todoWho').value = tr.dataset.email; load(tr.dataset.email); return; }
+    const b = e.target.closest('[data-act]'); if (!b || !view.editable) return;
+    const row = b.closest('.ti'), act = b.dataset.act;
+    if (act === 'toggle'){
+      const t = view.tasks.find(x => x.id === row.dataset.id); const was = t.done;
+      t.done = b.checked; t.doneAt = b.checked ? new Date().toISOString() : ''; renderTodo();
+      if (b.checked){ toast('Nice one! ✅'); checkClear(); }
+      call('saveTodo', {type:'toggle', id:t.id, done:t.done}).catch(err => { t.done = was; renderTodo(); toast('Could not save. ' + (err.message||'')); });
+    } else if (act === 'tickIt'){
+      const ref = row.dataset.ref, was = view.itDone[ref];
+      if (b.checked) view.itDone[ref] = new Date().toISOString(); else delete view.itDone[ref]; renderTodo();
+      if (b.checked){ toast('Ticked off for you. ✅'); checkClear(); }
+      call('saveTodo', {type:'tickIt', ref:ref, done:b.checked}).catch(err => { if (was) view.itDone[ref] = was; else delete view.itDone[ref]; renderTodo(); toast('Could not save. ' + (err.message||'')); });
+    } else if (act === 'remove'){
+      const i = view.tasks.findIndex(x => x.id === row.dataset.id); const t = view.tasks[i];
+      if (!confirmDelete(row)) return;
+      view.tasks.splice(i, 1); renderTodo();
+      call('saveTodo', {type:'remove', id:t.id}).catch(err => { view.tasks.splice(i, 0, t); renderTodo(); toast('Could not delete. ' + (err.message||'')); });
+    } else if (act === 'edit'){
+      const t = view.tasks.find(x => x.id === row.dataset.id);
+      row.outerHTML = '<form class="addrow" data-edit="' + esc(t.id) + '"><input name="t" maxlength="300" value="' + esc(t.text) + '"><input name="d" type="date" value="' + esc(t.deadline||'') + '"><button>Save</button></form>';
+      const f = document.querySelector('form[data-edit="' + t.id + '"]'); f.t.focus();
+    }
+  });
+  function confirmDelete(row){
+    if (row.dataset.sure) return true;
+    row.dataset.sure = '1'; const x = row.querySelector('[data-act=remove]'); x.textContent = 'Delete?'; x.style.color = 'var(--coral)'; x.style.fontSize = '12.5px'; x.style.fontWeight = '800';
+    setTimeout(() => { if (row.isConnected){ delete row.dataset.sure; x.textContent = '×'; x.removeAttribute('style'); } }, 3000);
+    return false;
+  }
+  $('#todoBody').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    if (f.id === 'addForm'){
+      const text = $('#newText').value.trim(), deadline = $('#newDate').value;
+      if (!text){ $('#newText').focus(); return; }
+      const temp = {id:'tmp' + Date.now(), text:text, deadline:deadline, done:false, created:new Date().toISOString()};
+      view.tasks.push(temp); renderTodo(); $('#newText').focus();
+      call('saveTodo', {type:'add', text:text, deadline:deadline}).then(r => { Object.assign(temp, r); renderTodo(); })
+        .catch(err => { view.tasks = view.tasks.filter(x => x !== temp); renderTodo(); toast('Could not add it. ' + (err.message||'')); });
+    } else if (f.dataset.edit){
+      const t = view.tasks.find(x => x.id === f.dataset.edit), old = {text:t.text, deadline:t.deadline};
+      const text = f.t.value.trim(); if (!text){ f.t.focus(); return; }
+      t.text = text; t.deadline = f.d.value; renderTodo();
+      call('saveTodo', {type:'edit', id:t.id, text:t.text, deadline:t.deadline}).catch(err => { Object.assign(t, old); renderTodo(); toast('Could not save. ' + (err.message||'')); });
+    }
+  });
+
+
+  /* ---------- chatty Blu ---------- */
+  function say(text, ms){
+    const b = $('#owlSay'); if (!b) return toast(text);
+    b.textContent = text; b.classList.add('show');
+    clearTimeout(b._h); b._h = setTimeout(() => b.classList.remove('show'), ms || 5200);
+  }
+  function hello(){
+    const v = BOOT.visit || {}, h = now.getHours(), day = now.getDay(), dom = now.getDate(), first = ME.first || 'friend';
+    const lines = [];
+    if (v.total === 1) lines.push('Hoo! First time here, ' + first + '?' + (safeUrl(BOOT.tutorialLink) ? ' Watch my 1-minute tutorial at the top.' : ' Click me any time and I will talk.'));
+    else if (v.today >= 5) lines.push('Visit number ' + v.today + ' today, ' + first + '! I see you a lot. I like it. 👀');
+    else if (v.today >= 3) lines.push('Hi again, ' + first + '! ' + v.today + ' visits today. Are you checking on me? 🦉');
+    else if (v.today === 2) lines.push('Back so soon, ' + first + '? I saved your seat.');
+    else if (v.daysAway >= 7) lines.push('Welcome back, ' + first + '! It has been ' + v.daysAway + ' days. I kept your deadlines warm.');
+    else if (v.daysAway >= 2) lines.push('Hi ' + first + '! I missed you for ' + v.daysAway + ' days. Here is what changed.');
+    if (dom === 25) lines.push('It is report day! Your monthly report is due today.');
+    else if (dom >= 21 && dom <= 24) lines.push('Psst, ' + first + ': monthly reports are due on the 25th.');
+    if (h < 6) lines.push('Up before the sun? You are a true night owl. 🌙');
+    else if (h >= 22) lines.push('Working late, ' + first + '? Owls approve, but sleep is good too. 🌙');
+    else if (h < 11) lines.push('Good morning, ' + first + '! Coffee first, deadlines second. ☕');
+    if (day === 5) lines.push('Happy Friday, ' + first + '! Tick one more thing and call it a week.');
+    if (day === 1) lines.push('New week, new to-dos. Let\'s go, ' + first + '!');
+    if (WALL.newShoutouts && WALL.newShoutouts.length) return;
+    if (lines.length) setTimeout(() => say(lines[0]), 1300);
+    if (lines.length > 1) setTimeout(() => say(lines[1]), 8000);
+  }
+  let idleT; function idle(){ clearTimeout(idleT); idleT = setTimeout(() => say(['Still there? I will keep watch. 🦉', 'Taking a break? Good. Stretch those wings.', 'I am still here. Owls are patient.'][Math.floor(Math.random()*3)]), 90000); }
+  ['mousemove','keydown','scroll','touchstart'].forEach(ev => document.addEventListener(ev, idle, {passive:true}));
+
+  /* ---------- confetti ---------- */
+  function confetti(n){
+    const c = $('#confetti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const cols = ['#ffc23d','#ff6f91','#3b82f6','#16a36a','#7c5cff','#ff9f43','#7fd3ff'];
+    const ps = Array.from({length: n || 160}, () => ({x: innerWidth/2 + (Math.random()-.5)*innerWidth*.5, y: innerHeight*.35, vx: (Math.random()-.5)*16, vy: -Math.random()*15-5,
+      s: 6+Math.random()*7, r: Math.random()*6, vr: (Math.random()-.5)*.4, c: cols[Math.floor(Math.random()*cols.length)], heart: Math.random() < .15}));
+    const t0 = performance.now();
+    (function frame(t){
+      x.clearRect(0,0,c.width,c.height);
+      ps.forEach(p => { p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle = p.c;
+        if (p.heart){ x.font = (p.s*2)+'px serif'; x.fillText('💙',0,0); } else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+        x.restore(); });
+      if (t - t0 < 3200) requestAnimationFrame(frame); else x.clearRect(0,0,c.width,c.height);
+    })(t0);
+  }
+  function checkClear(){
+    if (view.owner !== ME.email) return;
+    const openOwn = view.tasks.filter(t => !t.done).length, openIt = itList.filter(i => !view.itDone[i.id]).length;
+    if (!openOwn && !openIt){ confetti(220); say('Your whole list is clear! Hoo-ray, ' + (ME.first || '') + '! 🎉'); }
+    else if (!openOwn && view.tasks.length){ confetti(120); say('All your own tasks are done! ' + openIt + ' IT item' + (openIt===1?'':'s') + ' left.'); }
+  }
+
+  /* ---------- monthly reports ---------- */
+  let REPORTS = null;
+  const ALIAS = {'DIRECTOR':'SCORE-D','GA DM':'GADM','RA ASIA-PACIFIC':'RA AP','RA EUROPE':'RA EU'};
+  const keyOf = t => String(t||'').replace(/[^A-Za-z0-9 \-]/g,'').replace(/\s+/g,' ').trim().toUpperCase();
+  const reportKey = pos => { const k = keyOf(String(pos||'').replace(/^\s*SCORE\s+/i,'')); return ALIAS[k] || k; };
+  function positionOf(email){ if (email === ME.email && ME.position) return ME.position; const p = PEOPLE.find(x => x.email === email); return p ? p.position : ''; }
+  function reportFor(email){ if (!REPORTS) return null; return REPORTS.positions[reportKey(positionOf(email))] || null; }
+  const R_LABEL = {written:'Written ✓', started:'In progress', empty:'Not started', missing:'Not found'};
+  function rChip(r){ if (!r) return ''; if (r.tracker) return '<span class="rchip sub">Submitted ✓</span>'; return '<span class="rchip ' + r.status + '">' + R_LABEL[r.status] + '</span>'; }
+  function reportRow(email){
+    const r = reportFor(email); if (!r) return '';
+    const ok = r.tracker || r.status === 'written', mine = email === ME.email;
+    const due = new Date(REPORTS.due + 'T23:59:00Z'), late = !ok && due < now;
+    return '<div class="ti report' + (ok ? ' ok' : '') + (late ? ' late' : '') + '"><input type="checkbox" disabled' + (ok ? ' checked' : '') + ' title="Ticks itself when the report is written">' +
+      '<div><div class="tt">📝 ' + (mine ? 'Your ' : '') + esc(REPORTS.month) + ' monthly report</div><div class="ts">📅 Due ' + DOW[due.getUTCDay()] + ' 25 ' + MON[due.getUTCMonth()] +
+      ' · <a href="' + esc(r.link) + '">' + (mine ? 'Open my report tab' : 'Open their report tab') + ' →</a></div></div>' +
+      '<div style="display:flex;gap:6px;align-items:center">' + rChip(r) + (mine && !ok ? calBtn(calLink(REPORTS.month + ' monthly report', {allDay: new Date(due.getUTCFullYear(), due.getUTCMonth(), 25)}, 'Write it here: ' + r.link)) : '') + '</div></div>';
+  }
+  call('getReportStatus').then(r => { REPORTS = r; if ($('.team')) load('__team'); else renderTodo(); }).catch(() => {});
+
+  /* ---------- shout-outs wall ---------- */
+  let WALL = BOOT.wall || {notes: [], days: 3, newShoutouts: []};
+  const COLORS = [['sun','Sunshine','#ffe58a'],['peach','Peach','#ffc9a1'],['pink','Bubblegum','#ffc2d8'],['lilac','Lilac','#d8c8ff'],['sky','Sky','#bfe0ff'],['mint','Mint','#b9efd4']];
+  const DOODLE = {sun:'✦ ☀', peach:'✿', pink:'♡ ♡', lilac:'☾ ✧', sky:'☁ ✦', mint:'❀'};
+  let pickColor = 'sun', pickTags = [];
+  const who = email => { if (email === ME.email) return ME.name || 'You'; const p = PEOPLE.find(x => x.email === email); return p ? (p.name || p.position) : String(email).split('@')[0]; };
+  const whoPos = email => { const p = email === ME.email ? ME : PEOPLE.find(x => x.email === email); return p && p.name && p.position ? p.position : ''; };
+  function hash(str){ let h = 0; for (const ch of String(str)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h); }
+  function ago(iso){ const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 6e4)); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m/60) + ' h ago' : Math.round(m/1440) + ' d ago'; }
+  function pinSvg(){ return '<svg class="pin" viewBox="0 0 60 60"><circle cx="30" cy="34" r="22" fill="#2f63e6"/><path d="M12 22 L16 6 L26 16 Z M48 22 L44 6 L34 16 Z" fill="#2a56d6"/>' +
+    '<circle cx="22" cy="32" r="8" fill="#fff"/><circle cx="38" cy="32" r="8" fill="#fff"/><circle cx="23" cy="33" r="4" fill="#0b1640"/><circle cx="39" cy="33" r="4" fill="#0b1640"/>' +
+    '<path d="M27 40 L30 38 L33 40 L30 45 Z" fill="#ffc23d"/></svg>'; }
+  function noteHtml(n, fresh){
+    const r = (hash(n.id) % 7) - 3, canDel = n.author === ME.email || BOOT.isDirector;
+    const reacts = n.reactions.map(x => '<button data-react="' + x.e + '" class="' + (x.mine ? 'mine' : '') + '" title="' + esc(x.who.map(who).join(', ') || 'React') + '">' + x.e + (x.n ? ' ' + x.n : '') + '</button>').join('');
+    return '<article class="note c-' + esc(n.color) + (fresh ? ' drop' : '') + '" style="--r:' + r + 'deg" data-id="' + esc(n.id) + '">' +
+      (hash(n.id) % 2 ? pinSvg() : '<span class="tape"></span>' + pinSvg()) +
+      (canDel ? '<button class="del" data-del title="Delete this note">×</button>' : '') +
+      '<div class="txt">' + esc(n.text) + '</div><span class="doodle">' + (DOODLE[n.color] || '') + '</span>' +
+      (n.tags.length ? '<div class="for">' + n.tags.map(t => '<span class="' + (t === ME.email ? 'me' : '') + '">💙 for ' + esc(who(t)) + '</span>').join('') + '</div>' : '') +
+      '<div class="by">— ' + esc(who(n.author)) + (whoPos(n.author) ? ' <small>· ' + esc(whoPos(n.author)) + '</small>' : '') + ' <small>· ' + ago(n.created) + '</small></div>' +
+      '<div class="reacts">' + reacts + '</div></article>';
+  }
+  function renderWall(freshId){
+    $('#notes').innerHTML = WALL.notes.length ? WALL.notes.map(n => noteHtml(n, n.id === freshId)).join('') :
+      '<div class="wall-empty" style="grid-column:1/-1">The wall is empty. Be the first to pin a note! 📌</div>';
+    $('#wallSays').textContent = WALL.notes.length ? WALL.notes.length + ' note' + (WALL.notes.length===1?'':'s') + ' · notes stay for ' + WALL.days + ' days' : 'Notes stay for ' + WALL.days + ' days';
+  }
+  $('#swatches').innerHTML = COLORS.map(c => '<span class="swatch' + (c[0]===pickColor?' on':'') + '" data-c="' + c[0] + '" title="' + c[1] + '" style="background:' + c[2] + '"></span>').join('');
+  $('#swatches').addEventListener('click', e => { const sw = e.target.closest('.swatch'); if (!sw) return; pickColor = sw.dataset.c;
+    document.querySelectorAll('.swatch').forEach(x => x.classList.toggle('on', x === sw)); });
+  $('#tagPick').innerHTML = '<option value="">＋ Tag a teammate</option>' + PEOPLE.filter(p => p.email !== ME.email).map(p => '<option value="' + esc(p.email) + '">' + esc(p.name || p.position) + (p.name && p.position ? ' · ' + esc(p.position) : '') + '</option>').join('');
+  function renderTags(){ $('#tagChips').innerHTML = pickTags.map(t => '<span class="tagchip">💙 ' + esc(who(t)) + ' <button type="button" data-untag="' + esc(t) + '">×</button></span>').join(' '); }
+  $('#tagPick').addEventListener('change', e => { const v = e.target.value; if (v && pickTags.indexOf(v) < 0) pickTags.push(v); e.target.value = ''; renderTags(); });
+  $('#tagChips').addEventListener('click', e => { const b = e.target.closest('[data-untag]'); if (b){ pickTags = pickTags.filter(t => t !== b.dataset.untag); renderTags(); } });
+  $('#noteText').addEventListener('input', e => { $('#countLeft').textContent = 280 - e.target.value.length; });
+  function flyOwlTo(target){
+    const from = $('#pinBtn').getBoundingClientRect(), to = target.getBoundingClientRect();
+    const o = document.createElement('div'); o.className = 'flyowl'; o.innerHTML = owlSvg(); document.body.appendChild(o);
+    const x0 = from.left + from.width/2 - 35, y0 = from.top - 40, x1 = to.left + to.width/2 - 35, y1 = to.top - 70;
+    o.animate([{transform:'translate(' + x0 + 'px,' + y0 + 'px) rotate(-10deg) scale(.8)', opacity:0},
+      {transform:'translate(' + ((x0+x1)/2) + 'px,' + (Math.min(y0,y1) - 90) + 'px) rotate(8deg) scale(1)', opacity:1, offset:.45},
+      {transform:'translate(' + x1 + 'px,' + y1 + 'px) rotate(0deg) scale(1)', opacity:1, offset:.8},
+      {transform:'translate(' + (x1+120) + 'px,' + (y1-160) + 'px) rotate(15deg) scale(.6)', opacity:0}], {duration:1900, easing:'ease-in-out'}).onfinish = () => o.remove();
+    setTimeout(() => { const w = o.querySelector('.owl'); if (w) w.classList.add('wave'); }, 1100);
+  }
+  $('#compose').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('#noteText').value.trim(); if (!text){ $('#noteText').focus(); say('Write something sweet first! ✍️'); return; }
+    $('#pinBtn').disabled = true; $('#pinBtn').textContent = 'Pinning...';
+    const before = new Set(WALL.notes.map(n => n.id));
+    call('postNote', {text: text, color: pickColor, tags: pickTags}).then(w => {
+      WALL = w; const fresh = (WALL.notes.find(n => !before.has(n.id)) || {}).id;
+      renderWall(fresh); $('#noteText').value = ''; pickTags = []; renderTags(); $('#countLeft').textContent = 280;
+      const el = fresh && document.querySelector('.note[data-id="' + fresh + '"]'); if (el) flyOwlTo(el);
+      say(['Pinned! The team will love it. 💙','Hoo-ray! Your note is on the wall.','Delivered by owl post. 📮'][Math.floor(Math.random()*3)]);
+    }).catch(err => toast('Could not pin it. ' + (err.message || ''))).finally(() => { $('#pinBtn').disabled = false; $('#pinBtn').textContent = '📌 Pin it!'; });
+  });
+  $('#notes').addEventListener('click', e => {
+    const note = e.target.closest('.note'); if (!note) return;
+    const rb = e.target.closest('[data-react]');
+    if (rb){
+      const n = WALL.notes.find(x => x.id === note.dataset.id), x = n.reactions.find(r => r.e === rb.dataset.react);
+      x.mine = !x.mine; x.n += x.mine ? 1 : -1; if (x.mine) x.who.push(ME.email); else x.who = x.who.filter(w => w !== ME.email); renderWall();
+      call('reactNote', n.id, rb.dataset.react).then(w => { WALL = w; renderWall(); }).catch(err => toast('Could not react. ' + (err.message||'')));
+      return;
+    }
+    const db = e.target.closest('[data-del]');
+    if (db){
+      if (!db.dataset.sure){ db.dataset.sure = '1'; db.textContent = 'Delete?'; db.style.fontSize = '12px'; setTimeout(() => { if (db.isConnected){ delete db.dataset.sure; db.textContent = '×'; db.removeAttribute('style'); } }, 3000); return; }
+      note.style.transition = '.3s'; note.style.opacity = 0; note.style.transform = 'scale(.8) rotate(10deg)';
+      call('deleteNote', note.dataset.id).then(w => { WALL = w; renderWall(); }).catch(err => { renderWall(); toast(err.message || 'Could not delete it.'); });
+    }
+  });
+  setInterval(() => { if (document.visibilityState === 'visible') call('getWall').then(w => { WALL = w; renderWall(); }).catch(() => {}); }, 120000);
+
+  function celebrate(){
+    const mine = WALL.notes.filter(n => (WALL.newShoutouts || []).indexOf(n.id) > -1);
+    if (!mine.length) return;
+    const d = document.createElement('div'); d.className = 'celebrate';
+    d.innerHTML = '<div class="ccard"><div style="width:120px;height:130px;margin:0 auto">' + owlSvg() + '</div><h2>You got ' + (mine.length === 1 ? 'a shout-out' : mine.length + ' shout-outs') + '! 💙</h2>' +
+      '<div style="color:var(--muted);font-weight:700">The team has something to tell you, ' + esc(ME.first || '') + '.</div>' +
+      mine.map(n => '<div class="from"><b>From ' + esc(who(n.author)) + '</b>' + esc(n.text) + '</div>').join('') +
+      '<button>Aww, thank you! 🥹</button></div>';
+    document.body.appendChild(d);
+    setTimeout(() => { confetti(260); const w = d.querySelector('.owl'); if (w) w.classList.add('wave'); }, 250);
+    d.querySelector('button').addEventListener('click', () => {
+      d.remove(); call('markShoutoutsSeen').catch(() => {}); WALL.newShoutouts = [];
+      $('#wallBox').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+
+  /* ---------- file finder ---------- */
+  let LIB = [];
+  const ICON = {'PDF':['PDF','#e5484d'],'Google Doc':['DOC','#2f6fed'],'Google Sheet':['SHT','#14a35c'],'Google Slides':['PPT','#f29b0c'],
+    'Google Form':['FORM','#7c5cff'],'Word':['DOC','#2b579a'],'PowerPoint':['PPT','#c4421a'],'Shortcut':['↗','#64748b']};
+  function fileRow(f){
+    const ic = ICON[f.type] || [String(f.type||'FILE').slice(0,4).toUpperCase(), '#64748b'];
+    return '<a class="file" href="' + esc(safeUrl(f.link) || '#') + '"><div class="ficon" style="background:' + ic[1] + '">' + esc(ic[0]) + '</div><div><div class="t">' + esc(f.title) +
+      (/^key/i.test(f.note) ? '<span class="key">★ key</span>' : '') + (/archive/i.test(f.note) ? '<span class="key" style="background:#eef1f6;color:#64748b">old version</span>' : '') +
+      '</div><div class="p">' + esc(f.folder) + '</div></div></a>';
+  }
+  const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ');
+  function search(q){
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    if (!words.length) return LIB.filter(f => /^key/i.test(f.note)).slice(0, 12);
+    return LIB.map(f => {
+      const t = norm(f.title), p = norm(f.folder); let s = 0;
+      for (const w of words){ if (t.includes(w)) s += 3; else if (p.includes(w)) s += 1; else return null; }
+      if (/^key/i.test(f.note)) s += 2; if (/archive/i.test(f.note)) s -= 2; if (f.type === 'Shortcut') s -= 1;
+      return {f, s};
+    }).filter(Boolean).sort((a,b) => b.s - a.s).slice(0, 24).map(x => x.f);
+  }
+  function renderResults(){
+    const q = $('#q').value, r = search(q);
+    $('#results').innerHTML = r.length ? r.map(fileRow).join('') : '<div class="empty" style="grid-column:1/-1">I couldn\'t find "' + esc(q) + '" in my library. Ask me in the chat, I can search the whole Drive.</div>';
+    $('#libSays').textContent = q ? r.length + ' match' + (r.length===1?'':'es') : 'Key documents first. Type to search.';
+  }
+  $('#q').addEventListener('input', renderResults);
+  function libLoaded(list){ LIB = list || []; $('#libCount').textContent = 'I know ' + LIB.length + ' files in the SCORE IT and NORE folders.'; renderResults(); }
+  call('getLibrary').then(libLoaded).catch(() => { $('#libSays').textContent = 'My library is resting. Try again in a minute.'; });
+
+  /* ---------- footer ---------- */
+  $('#foot').innerHTML = esc(NAME) + ' reads the <b>score.it</b> emails, the <b>SCORE IT Folder</b> and the <b>NORE Folder</b>. ' +
+    (BOOT.viewer ? 'Signed in as ' + esc(BOOT.viewer) + '. ' : '') + '<br>Something wrong or missing? Fix it in the ' +
+    (safeUrl(BOOT.dataSheetLink) ? '<a href="' + esc(BOOT.dataSheetLink) + '">Blu Data sheet</a>' : 'Blu Data sheet') + ' and I\'ll show it here. 💙';
+
+  renderNext(); renderBoard(); renderTodo(); renderWall(); hello(); idle();
+  setTimeout(celebrate, 1200);
+  setInterval(renderNext, 60000);
+};
+</script>
+<script>
+(function(){
+  const API = 'https://script.google.com/macros/s/AKfycbyhVUby5BGX3s74hASGtMJmv7FWyC2BAuZVYLLEMiH71vyxlVNXHU93nSnUF8G-Ann3kw/exec';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch(e) { return ''; } },
+    set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e) {} } };
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(navigator.userAgent);
+  const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  let installEvent = null, boot = null;
+
+  async function api(fn, ...args){
+    let r;
+    try {
+      const res = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args, token: store.get('blu_token')})});
+      r = await res.json();
+    } catch(e) { throw new Error('I can\'t reach my nest. Check your internet and try again.'); }
+    if (r.ok) return r.data;
+    if (r.signIn){ store.set('blu_token', ''); if (boot) location.reload(); }
+    throw Object.assign(new Error(r.error), {signIn: r.signIn});
+  }
+  window.BLU_API = api;
+
+  /* ---------- before Blu opens ---------- */
+  function gate(html){ $('#gcard').innerHTML = '<img src="icons/icon-192.png" alt="">' + html; }
+  function install(){
+    gate('<h1>Put Blu on your phone</h1>' + (ios ?
+      '<ol><li>Tap the <b>Share</b> button in Safari. On newer iPhones it is behind the <b>•••</b> button.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Blu</b> from your home screen and sign in there.</li></ol>' :
+      '<p>Then Blu opens like any other app and can send you notifications.</p>' + (installEvent ? '<button class="gbtn" id="gInstall">Install Blu</button>' :
+      '<ol><li>Open the browser menu (<b>⋮</b>).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open <b>Blu</b> from your home screen.</li></ol>')) +
+      '<button class="glink" id="gSkip">Use Blu in the browser instead</button>');
+    $('#gSkip').onclick = askEmail;
+    if ($('#gInstall')) $('#gInstall').onclick = () => { installEvent.prompt(); installEvent = null; };
+  }
+  function form(html, onSubmit){
+    gate('<form id="gForm">' + html + '</form>');
+    const f = $('#gForm'), b = f.querySelector('.gbtn'), err = f.querySelector('.gerr');
+    f.onsubmit = async e => { e.preventDefault(); b.disabled = true; err.textContent = '';
+      try { await onSubmit(); } catch(x) { err.textContent = x.message; b.disabled = false; } };
+  }
+  function askEmail(note){
+    form('<h1>Who goes there?</h1><p>Type your @ifmsa.org email and I\'ll send you a code.</p>' +
+      '<input id="gEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@ifmsa.org" aria-label="Your IFMSA email" required>' +
+      '<p class="gerr" role="alert">' + esc(typeof note === 'string' ? note : '') + '</p><button class="gbtn">Send me a code</button>', async () => {
+      const email = $('#gEmail').value.trim().toLowerCase();
+      await api('requestCode', email);
+      // remembered, because iPhones may restart the app while you look at your email
+      store.set('blu_wait', JSON.stringify({email, until: Date.now() + 6e5})); askCode(email);
+    });
+  }
+  function askCode(email){
+    form('<h1>Check your email</h1><p>If ' + esc(email) + ' is on the team, a 6-digit code is on its way. It works for 10 minutes.</p>' +
+      '<input id="gCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-label="6-digit code" required><p class="gerr" role="alert"></p>' +
+      '<button class="gbtn">Open Blu</button><button type="button" class="glink" id="gBack">Use another email or get a new code</button>', async () => {
+      const device = (/iPhone|iPad|Android|Mac|Windows/.exec(navigator.userAgent) || [''])[0];
+      store.set('blu_token', (await api('verifyCode', email, $('#gCode').value, device)).token);
+      store.set('blu_wait', ''); open();
+    });
+    $('#gBack').onclick = () => { store.set('blu_wait', ''); askEmail(); };
+  }
+  async function open(){
+    gate('<h1>Hoo-hoo!</h1><p>Gathering your deadlines...</p>');
+    try {
+      const b = await api('appBoot');
+      boot = b; $('#gate').hidden = true; $('#blu').hidden = false;
+      window.startBlu(b); afterOpen();
+    } catch(e) {
+      if (e.signIn) return askEmail(e.message);
+      gate('<h1>Hmm.</h1><p>' + esc(e.message) + '</p><button class="gbtn" id="gRetry">Try again</button><button class="glink" id="gOut">Sign in with another email</button>');
+      $('#gRetry').onclick = open; $('#gOut').onclick = () => { store.set('blu_token', ''); askEmail(); };
+    }
+  }
+
+  /* ---------- notifications ---------- */
+  const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  async function connect(){
+    const reg = await navigator.serviceWorker.ready;
+    const key = Uint8Array.from(atob(boot.app.pushKey.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key});
+    await api('pushSubscribe', sub.toJSON(), Intl.DateTimeFormat().resolvedOptions().timeZone);
+  }
+  /** Must run straight from a tap: iPhones ignore the question otherwise. */
+  async function turnOn(){
+    const answer = await Notification.requestPermission();
+    if (answer === 'granted') await connect();
+    if ($('#appAsk')) $('#appAsk').remove();
+    return answer === 'granted';
+  }
+  const say = t => { const b = $('#toast'); b.textContent = t; b.classList.add('show'); clearTimeout(b._h); b._h = setTimeout(() => b.classList.remove('show'), 3600); };
+
+  function afterOpen(){
+    $('#topLinks').insertAdjacentHTML('beforeend', '<button class="pill" id="appOpen" style="cursor:pointer;font-family:inherit">⚙️ App settings</button>');
+    $('#appOpen').onclick = sheet;
+    if (canPush() && Notification.permission === 'granted') connect().catch(() => {}); // repairs a lost subscription
+    else if (canPush() && Notification.permission === 'default' && !store.get('blu_later')){
+      $('#blu').insertAdjacentHTML('afterbegin', '<div id="appAsk"><span>🔔 Want me to tell you about shout-outs and deadlines?</span><button class="gbtn" id="askYes">Turn on</button><button class="glink" id="askNo">Not now</button></div>');
+      $('#askYes').onclick = () => turnOn().then(on => say(on ? 'Notifications are on!' : 'Okay, no notifications.')).catch(e => say(e.message));
+      $('#askNo').onclick = () => { store.set('blu_later', '1'); $('#appAsk').remove(); };
+    }
+    // an installed app stays open for days: get fresh data when it comes back after a while
+    let left = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) left = Date.now();
+      else if (left && Date.now() - left > 15*6e4 && !$('#noteText').value && !($('#newText') || {}).value) location.reload();
+    });
+  }
+
+  function sheet(){
+    const on = canPush() && Notification.permission === 'granted', off = boot.app.off;
+    const kinds = [['shout','Someone gives me a shout-out'],['due','A deadline is tomorrow'],['report','My monthly report is due'],['fresh','A new deadline is added']];
+    const d = document.createElement('div'); d.id = 'appSheet'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'App settings');
+    d.innerHTML = '<div class="gcard"><h2>Notifications</h2>' +
+      (on ? kinds.map(k => '<label class="arow">' + k[1] + '<input type="checkbox" data-kind="' + k[0] + '"' + (off.indexOf(k[0]) < 0 ? ' checked' : '') + '></label>').join('') +
+        '<p style="margin-top:10px">At most 4 a day, and only between 9:00 and 21:00 your time.</p><button class="glink" id="sTest">Send me a test</button>' :
+        !canPush() ? '<p>' + (ios && !installed ? 'Add Blu to your home screen first, then open it from there.' : 'This browser can\'t show notifications.') + '</p>' :
+        Notification.permission === 'denied' ? '<p>They are blocked for Blu. Allow them in your phone\'s settings, then open Blu again.</p>' :
+        '<button class="gbtn" id="sOn">Turn on notifications</button>') +
+      (boot.isDirector ? '<h2>Who is signed in</h2><div id="sWho"><p>Looking...</p></div>' : '') +
+      '<h2>This phone</h2><div class="arow"><span>' + esc(boot.viewer) + '</span><button id="sOut">Sign out</button></div><button class="glink" id="sClose">Close</button></div>';
+    document.body.appendChild(d);
+    const close = () => d.remove();
+    d.onclick = e => { if (e.target === d) close(); };
+    d.onkeydown = e => { if (e.key === 'Escape') close(); };
+    $('#sClose').onclick = close; $('#sClose').focus({preventScroll: true});
+    if ($('#sOn')) $('#sOn').onclick = () => turnOn().then(() => { close(); sheet(); }).catch(e => say(e.message));
+    if ($('#sTest')) $('#sTest').onclick = () => api('pushTest').then(() => say('Sent! It should arrive in a few seconds.')).catch(e => say(e.message));
+    d.querySelectorAll('[data-kind]').forEach(c => { c.onchange = () => {
+      const want = Array.from(d.querySelectorAll('[data-kind]')).filter(x => !x.checked).map(x => x.dataset.kind);
+      api('pushPrefs', want).then(r => { boot.app.off = r; }).catch(e => { c.checked = !c.checked; say(e.message); });
+    }; });
+    $('#sOut').onclick = async () => {
+      try { await api('signOut'); } catch(e) { if (!e.signIn) return say(e.message); }
+      try { const reg = await navigator.serviceWorker.getRegistration(), sub = reg && await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch(e) {}
+      store.set('blu_token', ''); location.reload();
+    };
+    if (boot.isDirector) api('listSignIns').then(who).catch(e => { $('#sWho').innerHTML = '<p>' + esc(e.message) + '</p>'; });
+    function who(list){
+      if (!$('#sWho')) return;
+      $('#sWho').innerHTML = list.map(p => '<div class="arow"><span>' + esc(p.email) + (p.devices > 1 ? ' · ' + p.devices + ' devices' : '') + '</span>' +
+        (p.email === boot.viewer ? '<span>You</span>' : '<button data-out="' + esc(p.email) + '">Sign out</button>') + '</div>').join('') +
+        '<div class="arow"><span>Everyone except this phone</span><button data-out="*">Sign out all</button></div>';
+      $('#sWho').querySelectorAll('[data-out]').forEach(b => { b.onclick = () => {
+        if (!b.dataset.sure){ b.dataset.sure = '1'; b.textContent = 'Sure?'; return; }
+        b.disabled = true; api('signOutOthers', b.dataset.out).then(r => { who(r); say('Signed out.'); }).catch(e => { b.disabled = false; say(e.message); });
+      }; });
+    }
+  }
+
+  /* ---------- start ---------- */
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (android && !installed && $('#gSkip')) install(); });
+  let wait = null; try { wait = JSON.parse(store.get('blu_wait') || 'null'); } catch(e) {}
+  if (store.get('blu_token')) open();
+  else if (wait && wait.until > Date.now()) askCode(wait.email);
+  else if ((ios || android) && !installed) install();
+  else askEmail();
+})();
+</script>
+</body>
+</html>
